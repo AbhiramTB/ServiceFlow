@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+@plugin 'daisyui/index.js' {
+  themes: all;
+}
+
+html {
+  background-color: var(--color-base-200);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}

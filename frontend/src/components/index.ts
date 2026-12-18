@@ -17,4 +17,20 @@ export {
   ProtectedRoute,
   type ProtectedRouteProps,
 } from './RouteGuards'
+export {
+  ServiceRequestBrowser,
+  type ServiceRequestBrowserProps,
+} from './ServiceRequestBrowser'
+export {
+  ServiceRequestForm,
+  type ServiceRequestFormProps,
+} from './ServiceRequestForm'
+export {
+  ServiceRequestList,
+  type ServiceRequestListProps,
+} from './ServiceRequestList'
+export {
+  ServiceRequestStatsGrid,
+  type ServiceRequestStatsGridProps,
+} from './ServiceRequestStatsGrid'
 export { ThemeSwitcher, type ThemeSwitcherProps } from './ThemeSwitcher'

@@ -15,3 +15,31 @@ export function validateBody(schema: ZodType): RequestHandler {
     next();
   };
 }
+
+export function validateQuery(schema: ZodType): RequestHandler {
+  return (request: Request, response: Response, next: NextFunction) => {
+    const result = schema.safeParse(request.query);
+
+    if (!result.success) {
+      next(new AppError(400, "Validation failed", result.error.flatten().fieldErrors));
+      return;
+    }
+
+    response.locals.validatedQuery = result.data;
+    next();
+  };
+}
+
+export function validateParams(schema: ZodType): RequestHandler {
+  return (request: Request, response: Response, next: NextFunction) => {
+    const result = schema.safeParse(request.params);
+
+    if (!result.success) {
+      next(new AppError(400, "Validation failed", result.error.flatten().fieldErrors));
+      return;
+    }
+
+    response.locals.validatedParams = result.data;
+    next();
+  };
+}

@@ -1,6 +1,10 @@
 import type { Request, Response } from "express";
 import { inject, injectable } from "tsyringe";
 import type {
+  AdminLoginInputDTO,
+  IAdminLoginUseCase,
+} from "../../application/use-cases/auth/admin-login/Iadmin-login.use-case.ts";
+import type {
   ILoginUseCase,
   LoginInputDTO,
 } from "../../application/use-cases/auth/login/Ilogin.use-case.ts";
@@ -18,6 +22,8 @@ export class AuthController {
   constructor(
     @inject("ILoginUseCase")
     private readonly loginUseCase: ILoginUseCase,
+    @inject("IAdminLoginUseCase")
+    private readonly adminLoginUseCase: IAdminLoginUseCase,
     @inject("ISigninUseCase")
     private readonly signinUseCase: ISigninUseCase,
     @inject("IRefreshUseCase")
@@ -30,6 +36,18 @@ export class AuthController {
     response.status(200).json({
       success: true,
       message: "Login successful",
+      data: result,
+    });
+  };
+
+  adminLogin = async (request: Request, response: Response): Promise<void> => {
+    const result = await this.adminLoginUseCase.execute(
+      request.body as AdminLoginInputDTO,
+    );
+
+    response.status(200).json({
+      success: true,
+      message: "Admin login successful",
       data: result,
     });
   };
@@ -55,4 +73,14 @@ export class AuthController {
       data: result,
     });
   };
+
+  me = (request: Request, response: Response): void => {
+    response.status(200).json({
+      success: true,
+      message: "Authenticated user",
+      data: { user: request.user },
+    });
+  };
+
+  
 }

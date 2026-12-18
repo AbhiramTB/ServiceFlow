@@ -18,7 +18,7 @@ export function HomePage() {
             Simple service coordination
           </p>
           <h1 className="text-4xl leading-tight font-bold tracking-tight text-base-content sm:text-6xl">
-            Service Request Management System
+            ServiceFlow
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-base-content/65 sm:text-lg">
             Create, assign, and track service requests from one organized
@@ -31,7 +31,7 @@ export function HomePage() {
       </section>
 
       <footer className="py-4 text-center text-sm text-base-content/50">
-        Service Request Management System
+        ServiceFlow — Service Request Management System
       </footer>
     </div>
   )

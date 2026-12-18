@@ -10,6 +10,18 @@ export {
   type AuthMode,
 } from './auth'
 export {
+  clearAuthSession,
+  getAccessToken,
+  getAuthSession,
+  getRefreshToken,
+  setAuthSession,
+  updateAuthTokens,
+  type AuthSession,
+  type AuthTokens,
+  type AuthUser,
+  type UserRole,
+} from './authSession'
+export {
   applyTheme,
   DAISY_THEMES,
   DEFAULT_THEME,

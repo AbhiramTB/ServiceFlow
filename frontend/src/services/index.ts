@@ -1,1 +1,6 @@
-export { API_BASE_URL } from './api'
+export { API_BASE_URL, apiClient, getApiErrorMessage } from './api'
+export {
+  authService,
+  type LoginPayload,
+  type SignupPayload,
+} from './auth.service'

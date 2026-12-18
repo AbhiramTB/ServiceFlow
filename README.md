@@ -37,6 +37,12 @@ Start the backend API (`http://localhost:4000`):
 npm run dev
 ```
 
+Run automated backend tests:
+
+```sh
+npm test
+```
+
 Verify health endpoint: `GET http://localhost:4000/api/health` -> `{"status":"ok"}`.
 
 ### Frontend Setup
@@ -159,7 +165,7 @@ Base URL: `http://localhost:4000/api`
 - **Employee assignment scope:** Assigning a request checks that the selected user exists, is active, and has role `"employee"`; it does not check employee workload/availability.
 - **Stateless JWT refresh tokens:** Refresh tokens are verified via signature/expiry and `isActive` check, without a server-side token revocation table (`logout` clears tokens client-side).
 - **Client token storage:** Access and refresh tokens are stored in `localStorage` (`srms-auth`) for simplicity in this SPA; production deployments should prefer `HttpOnly` cookies for refresh tokens.
-- **Hardening & test suite:** `helmet` and `express-rate-limit` are not installed yet, and `backend/tests/` does not yet contain a formal `npm test` suite (verification was performed via `tsc`, `eslint`, MongoDB index sync, and `tsx` / `curl` checks).
+- **Hardening & test scope:** `helmet` and `express-rate-limit` are not installed yet. Backend tests in `backend/tests/` use in-memory repository fakes (no live MongoDB required to run `npm test`); live DB behavior and end-to-end API routes were verified via `curl` and `syncIndexes()`.
 
 ---
 

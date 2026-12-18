@@ -50,6 +50,7 @@ npm run dev
 ```
 
 Other scripts:
+- `npm test` — Run backend unit & RBAC tests (`tests/*.test.ts` via `node:test`)
 - `npm run build` — Compile TypeScript into `dist/`
 - `npm start` — Run compiled server (`dist/server.js`)
 - `npm run seed:admin` — Seed an admin account in MongoDB

@@ -11,10 +11,18 @@ The Express API will use the following structure.
 | presentation/controllers | Read validated input and return HTTP responses. |
 | application/use-cases/auth | Authenticate admins and employees. |
 | application/use-cases/service-requests | Create, assign, filter, and update requests and calculate dashboard counts. |
+| application/repositories | Define repository contracts required by application use cases. |
 | infrastructure/models | Define Mongoose schemas for users and service requests. |
+| infrastructure/repositories | Implement application repository contracts using Mongoose. |
+| services | Implement password hashing and JWT token services behind interfaces. |
+| container | Register and resolve dependencies using Tsyringe. |
 | config | Read configuration and connect to MongoDB. |
 
 Employees may read and update only requests assigned to them. List queries, status updates, and dashboard counts must enforce that scope on the server. The backend tests will cover those access rules.
+
+The application uses constructor injection. Controllers depend on use-case interfaces,
+and use cases depend on repository and service interfaces. The DI container selects the
+Mongoose, bcrypt, and JWT implementations at the composition root.
 
 ## Run locally
 

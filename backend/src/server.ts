@@ -1,11 +1,18 @@
+import "reflect-metadata";
 import { app } from "./app.ts";
+import { connectDatabase } from "./config/database.ts";
+import { env } from "./config/env.ts";
 
-const port = Number(process.env.PORT ?? 4000);
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error("PORT must be an integer between 1 and 65535");
+async function startServer(): Promise<void> {
+  await connectDatabase();
+
+  app.listen(env.PORT, (error) => {
+    if (error) throw error;
+    console.log(`Service request API listening on port ${env.PORT}`);
+  });
 }
 
-app.listen(port, (error) => {
-  if (error) throw error;
-  console.log(`Service request API listening on port ${port}`);
+startServer().catch((error) => {
+  console.error("Unable to start the server", error);
+  process.exit(1);
 });

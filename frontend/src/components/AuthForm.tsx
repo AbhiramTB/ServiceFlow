@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
+import toast from 'react-hot-toast'
 import {
   AUTH_COPY,
   AUTH_FIELDS,
@@ -20,8 +21,6 @@ export type AuthFormProps = {
   onModeChange?: (mode: AuthMode) => void
   onSubmit?: (values: AuthFormValues) => void | Promise<void>
   loading?: boolean
-  error?: string | null
-  statusMessage?: string | null
   footer?: ReactNode
 }
 
@@ -31,8 +30,6 @@ export function AuthForm({
   onModeChange,
   onSubmit,
   loading = false,
-  error = null,
-  statusMessage = null,
   footer,
 }: AuthFormProps) {
   const [internalMode, setInternalMode] = useState<AuthMode>(initialMode)
@@ -60,7 +57,12 @@ export function AuthForm({
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     const nextErrors = validateAuth(activeMode, fields)
-    if (Object.keys(nextErrors).length > 0) return setErrors(nextErrors)
+    const firstError = Object.values(nextErrors).find(Boolean)
+    if (firstError) {
+      setErrors(nextErrors)
+      toast.error(firstError)
+      return
+    }
     if (!onSubmit) return
 
     setPending(true)
@@ -94,9 +96,6 @@ export function AuthForm({
           <h1 className="text-2xl font-bold text-base-content">{copy.title}</h1>
           <p className="mt-1 text-sm text-base-content/65">{copy.subtitle}</p>
         </header>
-
-        {error && <div role="alert" className="alert alert-error alert-soft text-sm">{error}</div>}
-        {statusMessage && <div role="status" className="alert alert-info alert-soft text-sm">{statusMessage}</div>}
 
         <form noValidate onSubmit={handleSubmit} className="space-y-2">
           {AUTH_FIELDS.filter((item) => !item.signupOnly || activeMode === 'signup').map((item) => (

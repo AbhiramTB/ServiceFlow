@@ -1,14 +1,43 @@
+import { useState } from 'react'
+import toast from 'react-hot-toast'
 import { Link } from 'react-router-dom'
 import { Header } from '../components'
+import { authService } from '../services'
+import { getAuthSession, type AuthSession } from '../utils'
 
 export function HomePage() {
+  const [session, setSession] = useState<AuthSession | null>(() =>
+    getAuthSession(),
+  )
+
+  const handleLogout = () => {
+    authService.logout()
+    setSession(null)
+    toast.success('Signed out')
+  }
+
   return (
     <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-6 py-6 sm:px-10">
       <Header
         actions={
-          <Link className="btn btn-ghost btn-sm" to="/login">
-            Sign in
-          </Link>
+          session ? (
+            <div className="flex items-center gap-2">
+              <span className="badge badge-soft badge-primary">
+                {session.user.name} ({session.user.role})
+              </span>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={handleLogout}
+              >
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link className="btn btn-ghost btn-sm" to="/login">
+              Sign in
+            </Link>
+          )
         }
       />
 
@@ -24,9 +53,11 @@ export function HomePage() {
             Create, assign, and track service requests from one organized
             workspace.
           </p>
-          <Link className="btn btn-primary mt-8 px-8" to="/login">
-            Get Started
-          </Link>
+          {!session && (
+            <Link className="btn btn-primary mt-8 px-8" to="/login">
+              Get Started
+            </Link>
+          )}
         </div>
       </section>
 

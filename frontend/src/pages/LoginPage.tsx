@@ -1,32 +1,52 @@
 import { useState } from 'react'
+import toast from 'react-hot-toast'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   AuthForm,
   Header,
+  RedirectToastify,
   type AuthFormValues,
   type AuthMode,
 } from '../components'
+import { authService, getApiErrorMessage } from '../services'
 
 export function LoginPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [statusMessage, setStatusMessage] = useState<string | null>(null)
+  const [redirectMessage, setRedirectMessage] = useState<string | null>(null)
 
   const mode: AuthMode =
     searchParams.get('mode') === 'signup' ? 'signup' : 'login'
 
   const handleModeChange = (nextMode: AuthMode) => {
-    setStatusMessage(null)
     setSearchParams(nextMode === 'signup' ? { mode: 'signup' } : {}, {
       replace: true,
     })
   }
 
-  const handleSubmit = (values: AuthFormValues) => {
-    setStatusMessage(
-      values.mode === 'signup'
-        ? `Ready to register ${values.name} (${values.email}). Backend auth not connected yet.`
-        : `Ready to sign in as ${values.email}. Backend auth not connected yet.`,
-    )
+  const handleSubmit = async (values: AuthFormValues) => {
+    try {
+      if (values.mode === 'signup') {
+        await authService.signup({
+          name: values.name,
+          email: values.email,
+          password: values.password,
+        })
+        setRedirectMessage('Account created successfully')
+        return
+      }
+
+      await authService.login({
+        email: values.email,
+        password: values.password,
+      })
+      setRedirectMessage('Signed in successfully')
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Authentication failed'))
+    }
+  }
+
+  if (redirectMessage) {
+    return <RedirectToastify to="/" message={redirectMessage} />
   }
 
   return (
@@ -38,7 +58,6 @@ export function LoginPage() {
           mode={mode}
           onModeChange={handleModeChange}
           onSubmit={handleSubmit}
-          statusMessage={statusMessage}
           footer={
             <Link className="btn btn-ghost btn-sm" to="/">
               Back to home

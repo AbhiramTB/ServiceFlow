@@ -1,5 +1,7 @@
 import { inject, injectable } from "tsyringe";
 import type { IUserRepository } from "../../../repositories/Iuser.repository.ts";
+import { HttpStatus } from "../../../../constants/http-status.ts";
+import { MESSAGES } from "../../../../constants/messages.ts";
 import type { IPasswordService } from "../../../../services/password/Ipassword.interface.ts";
 import type { ITokenService } from "../../../../services/token/Itoken.interface.ts";
 import { AppError } from "../../../../utils/app-error.ts";
@@ -24,7 +26,10 @@ export class SigninUseCase implements ISigninUseCase {
     const existingUser = await this.userRepository.findByEmail(input.email);
 
     if (existingUser) {
-      throw new AppError(409, "Email is already registered");
+      throw new AppError(
+        HttpStatus.CONFLICT,
+        MESSAGES.AUTH.EMAIL_ALREADY_REGISTERED,
+      );
     }
 
     const passwordHash = await this.passwordService.hash(input.password);

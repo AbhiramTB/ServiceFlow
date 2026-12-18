@@ -6,6 +6,8 @@ import type {
   UserEntity,
 } from "../../application/entities/user.entity.ts";
 import type { IUserRepository } from "../../application/repositories/Iuser.repository.ts";
+import { HttpStatus } from "../../constants/http-status.ts";
+import { MESSAGES } from "../../constants/messages.ts";
 import { AppError } from "../../utils/app-error.ts";
 import { UserModel, type User } from "../models/user.model.ts";
 
@@ -63,7 +65,10 @@ export class UserRepository implements IUserRepository {
         "code" in error &&
         error.code === 11000
       ) {
-        throw new AppError(409, "Email is already registered");
+        throw new AppError(
+          HttpStatus.CONFLICT,
+          MESSAGES.AUTH.EMAIL_ALREADY_REGISTERED,
+        );
       }
 
       throw error;

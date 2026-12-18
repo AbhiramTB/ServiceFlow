@@ -1,5 +1,7 @@
 import { inject, injectable } from "tsyringe";
 import type { IServiceRequestRepository } from "../../../repositories/Iservice-request.repository.ts";
+import { HttpStatus } from "../../../../constants/http-status.ts";
+import { MESSAGES } from "../../../../constants/messages.ts";
 import { AppError } from "../../../../utils/app-error.ts";
 import type {
   IUpdateServiceRequestStatusUseCase,
@@ -22,13 +24,16 @@ export class UpdateServiceRequestStatusUseCase
     const existing = await this.serviceRequestRepository.findById(input.id);
 
     if (!existing) {
-      throw new AppError(404, "Service request not found");
+      throw new AppError(
+        HttpStatus.NOT_FOUND,
+        MESSAGES.SERVICE_REQUEST.NOT_FOUND,
+      );
     }
 
     if (input.userRole === "employee" && existing.assignedTo !== input.userId) {
       throw new AppError(
-        403,
-        "You can only update service requests assigned to you",
+        HttpStatus.FORBIDDEN,
+        MESSAGES.SERVICE_REQUEST.UPDATE_FORBIDDEN,
       );
     }
 
@@ -38,7 +43,10 @@ export class UpdateServiceRequestStatusUseCase
     );
 
     if (!updated) {
-      throw new AppError(404, "Service request not found");
+      throw new AppError(
+        HttpStatus.NOT_FOUND,
+        MESSAGES.SERVICE_REQUEST.NOT_FOUND,
+      );
     }
 
     return { serviceRequest: updated };

@@ -2,6 +2,8 @@ import jwt, { type JwtPayload, type SignOptions } from "jsonwebtoken";
 import { injectable } from "tsyringe";
 import { USER_ROLES, type UserRole } from "../../application/entities/user.entity.ts";
 import { env } from "../../config/env.ts";
+import { HttpStatus } from "../../constants/http-status.ts";
+import { MESSAGES } from "../../constants/messages.ts";
 import { AppError } from "../../utils/app-error.ts";
 import type {
   AuthTokens,
@@ -50,7 +52,12 @@ export class TokenService implements ITokenService {
         role: payload.role as UserRole,
       };
     } catch {
-      throw new AppError(401, `Invalid or expired ${expectedType} token`);
+      throw new AppError(
+        HttpStatus.UNAUTHORIZED,
+        expectedType === "access"
+          ? MESSAGES.AUTH.INVALID_ACCESS_TOKEN
+          : MESSAGES.AUTH.INVALID_REFRESH_TOKEN,
+      );
     }
   }
 

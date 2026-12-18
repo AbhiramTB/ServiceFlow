@@ -18,6 +18,9 @@ export type { AuthFormValues, AuthMode }
 export type AuthFormProps = {
   mode?: AuthMode
   initialMode?: AuthMode
+  allowModeSwitch?: boolean
+  title?: string
+  subtitle?: string
   onModeChange?: (mode: AuthMode) => void
   onSubmit?: (values: AuthFormValues) => void | Promise<void>
   loading?: boolean
@@ -27,6 +30,9 @@ export type AuthFormProps = {
 export function AuthForm({
   mode: controlledMode,
   initialMode = 'login',
+  allowModeSwitch = true,
+  title,
+  subtitle,
   onModeChange,
   onSubmit,
   loading = false,
@@ -76,25 +82,31 @@ export function AuthForm({
   return (
     <section className="card w-full max-w-md border border-base-300 bg-base-100 shadow-sm">
       <div className="card-body gap-4 p-6 sm:p-8">
-        <div role="tablist" className="tabs tabs-box grid grid-cols-2">
-          {(['login', 'signup'] as const).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              role="tab"
-              aria-selected={activeMode === tab}
-              className={`tab ${activeMode === tab ? 'tab-active font-medium' : ''}`}
-              onClick={() => switchMode(tab)}
-              disabled={isBusy}
-            >
-              {AUTH_COPY[tab].title}
-            </button>
-          ))}
-        </div>
+        {allowModeSwitch && (
+          <div role="tablist" className="tabs tabs-box grid grid-cols-2">
+            {(['login', 'signup'] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={activeMode === tab}
+                className={`tab ${activeMode === tab ? 'tab-active font-medium' : ''}`}
+                onClick={() => switchMode(tab)}
+                disabled={isBusy}
+              >
+                {AUTH_COPY[tab].title}
+              </button>
+            ))}
+          </div>
+        )}
 
         <header>
-          <h1 className="text-2xl font-bold text-base-content">{copy.title}</h1>
-          <p className="mt-1 text-sm text-base-content/65">{copy.subtitle}</p>
+          <h1 className="text-2xl font-bold text-base-content">
+            {title ?? copy.title}
+          </h1>
+          <p className="mt-1 text-sm text-base-content/65">
+            {subtitle ?? copy.subtitle}
+          </p>
         </header>
 
         <form noValidate onSubmit={handleSubmit} className="space-y-2">

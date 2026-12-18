@@ -4,9 +4,12 @@ import { AppLayout } from './layouts/AppLayout'
 import {
   AdminDashboardPage,
   AdminLoginPage,
+  CreateServiceRequestPage,
   EmployeeDashboardPage,
+  EmployeeServiceRequestsPage,
   HomePage,
   LoginPage,
+  ServiceRequestsPage,
 } from './pages'
 
 function App() {
@@ -21,11 +24,23 @@ function App() {
 
         <Route element={<ProtectedRoute allowedRoles={['employee']} />}>
           <Route path="/dashboard" element={<EmployeeDashboardPage />} />
+          <Route
+            path="/my-services"
+            element={<EmployeeServiceRequestsPage />}
+          />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
           <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+          <Route
+            path="/admin/service-requests"
+            element={<ServiceRequestsPage />}
+          />
+          <Route
+            path="/admin/service-requests/new"
+            element={<CreateServiceRequestPage />}
+          />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

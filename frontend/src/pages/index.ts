@@ -1,5 +1,8 @@
 export { AdminDashboardPage } from './AdminDashboardPage'
 export { AdminLoginPage } from './AdminLoginPage'
+export { CreateServiceRequestPage } from './CreateServiceRequestPage'
 export { EmployeeDashboardPage } from './EmployeeDashboardPage'
+export { EmployeeServiceRequestsPage } from './EmployeeServiceRequestsPage'
 export { HomePage } from './HomePage'
 export { LoginPage } from './LoginPage'
+export { ServiceRequestsPage } from './ServiceRequestsPage'

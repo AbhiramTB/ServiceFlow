@@ -1,6 +1,7 @@
 import type { HydratedDocument } from "mongoose";
 import { injectable } from "tsyringe";
 import type {
+  AuthenticatedUser,
   CreateUserInput,
   UserEntity,
 } from "../../application/entities/user.entity.ts";
@@ -29,6 +30,20 @@ export class UserRepository implements IUserRepository {
   async findById(id: string): Promise<UserEntity | null> {
     const user = await UserModel.findById(id).select("+passwordHash");
     return user ? this.toEntity(user) : null;
+  }
+
+  async findEmployees(): Promise<AuthenticatedUser[]> {
+    const employees = await UserModel.find({
+      role: "employee",
+      isActive: true,
+    }).sort({ name: 1 });
+
+    return employees.map((user) => ({
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    }));
   }
 
   async create(input: CreateUserInput): Promise<UserEntity> {

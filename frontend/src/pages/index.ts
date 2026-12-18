@@ -1,2 +1,5 @@
+export { AdminDashboardPage } from './AdminDashboardPage'
+export { AdminLoginPage } from './AdminLoginPage'
+export { EmployeeDashboardPage } from './EmployeeDashboardPage'
 export { HomePage } from './HomePage'
 export { LoginPage } from './LoginPage'

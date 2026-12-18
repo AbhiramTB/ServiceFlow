@@ -15,3 +15,17 @@ The Express API will use the following structure.
 | config | Read configuration and connect to MongoDB. |
 
 Employees may read and update only requests assigned to them. List queries, status updates, and dashboard counts must enforce that scope on the server. The backend tests will cover those access rules.
+
+## Run locally
+
+Use Node.js 24 or later. From the backend directory run:
+
+```sh
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Open http://localhost:4000/api/health to check the HTTP server. The endpoint returns
+`{"status":"ok"}`. To run the compiled server, use `npm run build` followed by
+`npm start`. This initial endpoint runs independently of MongoDB.

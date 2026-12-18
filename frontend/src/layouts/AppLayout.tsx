@@ -5,5 +5,5 @@ type AppLayoutProps = {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-  return <main className="mx-auto min-h-screen max-w-7xl p-6">{children}</main>
+  return <main className="min-h-screen bg-base-200">{children}</main>
 }

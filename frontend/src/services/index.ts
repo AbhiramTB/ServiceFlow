@@ -4,3 +4,8 @@ export {
   type LoginPayload,
   type SignupPayload,
 } from './auth.service'
+export {
+  serviceRequestService,
+  type CreateServiceRequestPayload,
+  type ListServiceRequestsParams,
+} from './serviceRequest.service'

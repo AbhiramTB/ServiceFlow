@@ -50,6 +50,11 @@ const serviceRequestSchema = new Schema<ServiceRequestDocument>(
   { timestamps: true },
 );
 
+serviceRequestSchema.index({ createdAt: -1 });
+serviceRequestSchema.index({ status: 1, createdAt: -1 });
+serviceRequestSchema.index({ assignedTo: 1, createdAt: -1 });
+serviceRequestSchema.index({ assignedTo: 1, status: 1, createdAt: -1 });
+
 export const ServiceRequestModel = mongoose.model<ServiceRequestDocument>(
   "ServiceRequest",
   serviceRequestSchema,

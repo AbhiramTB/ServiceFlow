@@ -43,4 +43,6 @@ const userSchema = new Schema<User>(
   { timestamps: true },
 );
 
+userSchema.index({ role: 1, isActive: 1, name: 1 });
+
 export const UserModel = mongoose.model<User>("User", userSchema);

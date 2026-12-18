@@ -16,6 +16,8 @@ import type {
   ISigninUseCase,
   SigninInputDTO,
 } from "../../application/use-cases/auth/signin/Isignin.use-case.ts";
+import { HttpStatus } from "../../constants/http-status.ts";
+import { MESSAGES } from "../../constants/messages.ts";
 
 @injectable()
 export class AuthController {
@@ -33,9 +35,9 @@ export class AuthController {
   login = async (request: Request, response: Response): Promise<void> => {
     const result = await this.loginUseCase.execute(request.body as LoginInputDTO);
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Login successful",
+      message: MESSAGES.AUTH.LOGIN_SUCCESS,
       data: result,
     });
   };
@@ -45,9 +47,9 @@ export class AuthController {
       request.body as AdminLoginInputDTO,
     );
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Admin login successful",
+      message: MESSAGES.AUTH.ADMIN_LOGIN_SUCCESS,
       data: result,
     });
   };
@@ -55,9 +57,9 @@ export class AuthController {
   signup = async (request: Request, response: Response): Promise<void> => {
     const result = await this.signinUseCase.execute(request.body as SigninInputDTO);
 
-    response.status(201).json({
+    response.status(HttpStatus.CREATED).json({
       success: true,
-      message: "Signup successful",
+      message: MESSAGES.AUTH.SIGNUP_SUCCESS,
       data: result,
     });
   };
@@ -67,20 +69,18 @@ export class AuthController {
       request.body as RefreshInputDTO,
     );
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Token refreshed",
+      message: MESSAGES.AUTH.TOKEN_REFRESHED,
       data: result,
     });
   };
 
   me = (request: Request, response: Response): void => {
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Authenticated user",
+      message: MESSAGES.AUTH.AUTHENTICATED_USER,
       data: { user: request.user },
     });
   };
-
-  
 }

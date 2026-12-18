@@ -9,6 +9,8 @@ import type {
   ListServiceRequestsInputDTO,
 } from "../../application/use-cases/service-requests/list-service-requests/Ilist-service-requests.use-case.ts";
 import type { IUpdateServiceRequestStatusUseCase } from "../../application/use-cases/service-requests/update-service-request-status/Iupdate-service-request-status.use-case.ts";
+import { HttpStatus } from "../../constants/http-status.ts";
+import { MESSAGES } from "../../constants/messages.ts";
 
 type CreateServiceRequestBody = {
   title: string;
@@ -39,9 +41,9 @@ export class ServiceRequestController {
       createdBy: request.user!.id,
     });
 
-    response.status(201).json({
+    response.status(HttpStatus.CREATED).json({
       success: true,
-      message: "Service request created",
+      message: MESSAGES.SERVICE_REQUEST.CREATED,
       data: result,
     });
   };
@@ -53,9 +55,9 @@ export class ServiceRequestController {
       assignedTo,
     });
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Service request stats fetched",
+      message: MESSAGES.SERVICE_REQUEST.STATS_FETCHED,
       data: result,
     });
   };
@@ -69,9 +71,9 @@ export class ServiceRequestController {
       assignedTo,
     });
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Service requests fetched",
+      message: MESSAGES.SERVICE_REQUEST.LIST_FETCHED,
       data: result,
     });
   };
@@ -87,9 +89,9 @@ export class ServiceRequestController {
       userRole: request.user!.role,
     });
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Service request status updated",
+      message: MESSAGES.SERVICE_REQUEST.STATUS_UPDATED,
       data: result,
     });
   };
@@ -97,9 +99,9 @@ export class ServiceRequestController {
   listEmployees = async (_request: Request, response: Response): Promise<void> => {
     const result = await this.listEmployeesUseCase.execute();
 
-    response.status(200).json({
+    response.status(HttpStatus.OK).json({
       success: true,
-      message: "Employees fetched",
+      message: MESSAGES.SERVICE_REQUEST.EMPLOYEES_FETCHED,
       data: result,
     });
   };

@@ -1,5 +1,7 @@
 import type { ErrorRequestHandler } from "express";
 import { ZodError } from "zod";
+import { HttpStatus } from "../../constants/http-status.ts";
+import { MESSAGES } from "../../constants/messages.ts";
 import { AppError } from "../../utils/app-error.ts";
 
 export const errorMiddleware: ErrorRequestHandler = (
@@ -18,17 +20,17 @@ export const errorMiddleware: ErrorRequestHandler = (
   }
 
   if (error instanceof ZodError) {
-    response.status(400).json({
+    response.status(HttpStatus.BAD_REQUEST).json({
       success: false,
-      message: "Validation failed",
+      message: MESSAGES.COMMON.VALIDATION_FAILED,
       errors: error.flatten().fieldErrors,
     });
     return;
   }
 
   console.error(error);
-  response.status(500).json({
+  response.status(HttpStatus.INTERNAL_SERVER_ERROR).json({
     success: false,
-    message: "Internal server error",
+    message: MESSAGES.COMMON.INTERNAL_SERVER_ERROR,
   });
 };

@@ -18,11 +18,29 @@ export type AuthSession = AuthTokens & {
 
 const AUTH_STORAGE_KEY = 'srms-auth'
 
+function isValidRole(role: unknown): role is UserRole {
+  return role === 'admin' || role === 'employee'
+}
+
+export function getDashboardPath(role: UserRole): string {
+  return role === 'admin' ? '/admin/dashboard' : '/dashboard'
+}
+
 export function getAuthSession(): AuthSession | null {
   if (typeof window === 'undefined') return null
   try {
     const raw = window.localStorage.getItem(AUTH_STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as AuthSession) : null
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<AuthSession>
+    if (
+      typeof parsed?.accessToken !== 'string' ||
+      typeof parsed?.refreshToken !== 'string' ||
+      !parsed?.user ||
+      !isValidRole(parsed.user.role)
+    ) {
+      return null
+    }
+    return parsed as AuthSession
   } catch {
     return null
   }

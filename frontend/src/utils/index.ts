@@ -13,6 +13,7 @@ export {
   clearAuthSession,
   getAccessToken,
   getAuthSession,
+  getDashboardPath,
   getRefreshToken,
   setAuthSession,
   updateAuthTokens,

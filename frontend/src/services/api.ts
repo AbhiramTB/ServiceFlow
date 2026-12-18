@@ -23,7 +23,12 @@ type ApiErrorBody = {
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean }
 
-const AUTH_PUBLIC_ROUTES = ['/auth/login', '/auth/signup', '/auth/refresh']
+const AUTH_PUBLIC_ROUTES = [
+  '/auth/login',
+  '/auth/admin/login',
+  '/auth/signup',
+  '/auth/refresh',
+]
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

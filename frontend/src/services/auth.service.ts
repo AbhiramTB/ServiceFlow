@@ -4,6 +4,7 @@ import {
   updateAuthTokens,
   type AuthSession,
   type AuthTokens,
+  type AuthUser,
 } from '../utils'
 import { apiClient } from './api'
 
@@ -24,23 +25,29 @@ export type SignupPayload = {
   password: string
 }
 
+async function authenticate(
+  endpoint: string,
+  payload: LoginPayload | SignupPayload,
+): Promise<AuthSession> {
+  const { data } = await apiClient.post<ApiResponse<AuthSession>>(
+    endpoint,
+    payload,
+  )
+  setAuthSession(data.data)
+  return data.data
+}
+
 export const authService = {
-  async login(payload: LoginPayload): Promise<AuthSession> {
-    const { data } = await apiClient.post<ApiResponse<AuthSession>>(
-      '/auth/login',
-      payload,
-    )
-    setAuthSession(data.data)
-    return data.data
+  login(payload: LoginPayload): Promise<AuthSession> {
+    return authenticate('/auth/login', payload)
   },
 
-  async signup(payload: SignupPayload): Promise<AuthSession> {
-    const { data } = await apiClient.post<ApiResponse<AuthSession>>(
-      '/auth/signup',
-      payload,
-    )
-    setAuthSession(data.data)
-    return data.data
+  adminLogin(payload: LoginPayload): Promise<AuthSession> {
+    return authenticate('/auth/admin/login', payload)
+  },
+
+  signup(payload: SignupPayload): Promise<AuthSession> {
+    return authenticate('/auth/signup', payload)
   },
 
   async refresh(refreshToken: string): Promise<AuthTokens> {
@@ -50,6 +57,13 @@ export const authService = {
     )
     updateAuthTokens(data.data)
     return data.data
+  },
+
+  async me(): Promise<AuthUser> {
+    const { data } = await apiClient.get<ApiResponse<{ user: AuthUser }>>(
+      '/auth/me',
+    )
+    return data.data.user
   },
 
   logout(): void {
